@@ -1,0 +1,1 @@
+self.addEventListener('install',e=>e.waitUntil(caches.open('vws-1').then(c=>c.addAll(['/','/app.js','/manifest.json','/icon.svg']))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin||new URL(e.request.url).pathname.startsWith('/api/'))return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});

@@ -1,0 +1,14 @@
+services:
+  virtual-weather-station:
+    image: ghcr.io/presidiotech/virtual-weather-station:latest
+    container_name: virtual-weather-station
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: America/Phoenix
+      WEATHER_REFRESH_MINUTES: 10
+    volumes:
+      - weather-data:/app/data
+volumes:
+  weather-data:
